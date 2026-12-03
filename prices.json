@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-02",
- "dati_del": "2026-12-02",
+ "aggiornato": "2026-12-03",
+ "dati_del": "2026-12-03",
  "giorni": 90,
  "soggiorno_min_max": 3,
  "alloggi": {
@@ -14,13 +14,13 @@
    "da": 124,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-17",
-   "notti_libere": 74
+   "notti_libere": 75
   },
   "carlo-alberto": {
    "da": 108,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-08",
-   "notti_libere": 57
+   "notti_libere": 58
   },
   "carignano": {
    "da": 140,
@@ -32,12 +32,12 @@
    "da": 108,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-08",
-   "notti_libere": 68
+   "notti_libere": 69
   },
   "borgone": {
    "da": 70,
    "sconto": 22,
-   "notte_piu_bassa": "2026-12-02",
+   "notte_piu_bassa": "2026-12-08",
    "notti_libere": 78,
    "pulizia": 30
   }
