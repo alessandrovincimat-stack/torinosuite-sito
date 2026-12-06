@@ -69,7 +69,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",
 </style>
 <div class="steps">
 <div class="step act" id="s1"><div class="num">1</div>
-<button class="door" id="d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9l5 2v15M2 21h20"/><circle cx="11" cy="13" r=".8" fill="currentColor"/></svg><span><span class="t" id="d1t"></span><span class="s" id="d1s"></span></span></button></div>
+<button class="door" id="d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9l5 2v15M2 21h20"/><circle cx="11" cy="13" r=".8" fill="currentColor"/></svg><span><span class="t" id="d1t"></span><span class="s" id="d1s"></span></span></button><a class="c1" id="c1" href="tel:+393315045161"></a></div>
 <div class="step" id="s2"><div class="num">2</div>
 <button class="door" id="d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v2M21 17v2a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 14h3v2"/></svg><span><span class="t" id="d2t"></span><span class="s" id="d2s"></span></span></button></div>
 </div>
@@ -87,6 +87,7 @@ details .b{padding:0 0 16px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
 .row span{color:var(--mute)}
 .cp{border:1px solid var(--brown);background:transparent;color:var(--brown);border-radius:10px;padding:6px 12px;font:600 14px system-ui;cursor:pointer}
+.c1{display:block;margin:8px 4px 0;font-size:14px;color:var(--brown);font-weight:600;text-decoration:underline;padding:6px 0}
 .call{display:block;text-align:center;padding:13px;border-radius:14px;background:var(--brown);color:var(--on);font-weight:600;text-decoration:none;margin-top:8px}
 </style>
 <details id="dPin"><summary id="pS"></summary><div class="b"><div class="pinv" id="pc"></div><p class="hint" id="ph"></p></div></details>
@@ -95,7 +96,7 @@ details .b{padding:0 0 16px}
 <div class="row"><span>Password</span><b id="wp">benvenuto2026</b><button class="cp" id="cp"></button></div></div></details>
 <details><summary id="coS"></summary><div class="b"><p class="hint" style="text-align:left;margin:0" id="coM"></p></div></details>
 <details><summary id="hS"></summary><div class="b"><p class="hint" style="text-align:left;margin:0 0 4px" id="hM"></p>
-<a class="call" href="tel:+390000000000" id="hb"></a><p class="hint">+39 000 000 0000</p></div></details>
+<a class="call" href="tel:+393315045161" id="hb"></a><p class="hint">+39 331 504 5161</p></div></details>
 
 <style>
 .scan{display:none;position:fixed;inset:0;background:#241c18;color:#f7f2e9;z-index:9;flex-direction:column;padding:18px;gap:12px}
@@ -137,14 +138,14 @@ opening:"Sto aprendo…",done:"Aperto ✓",fail:"Non riuscito. Riprova o chiama.
 before:"Disponibile dal 12/12 alle 15:00",prep:"Sto preparando la tua porta…",
 welT:"Benvenuta a casa",welM:"Buon soggiorno! Per qualsiasi cosa siamo qui.",
 pS:"La porta non si apre? Usa il codice",ph:"Digitalo sul tastierino",pcb:"Il codice sarà disponibile dal 12/12",
-coS:"Check-out",coM:"Entro le 11:00. Uscendo, chiudi bene la porta di casa.",wS:"Wi-Fi",cp:"Copia",cpd:"Copiato",hS:"Serve aiuto?",hM:"Scrivici o chiamaci, rispondiamo subito.",hb:"Chiama Cristina"},
+coS:"Check-out",coM:"Entro le 11:00. Uscendo, chiudi bene la porta di casa.",wS:"Wi-Fi",cp:"Copia",cpd:"Copiato",hS:"Serve aiuto?",hM:"Scrivici o chiamaci, rispondiamo subito.",c1:"Il portone non si apre? Chiama",hb:"Chiama Torino Suite"},
 en:{sm:"Welcome",hello:"Hello Maria",stay:"{A} apartment · 12-15 December",chipOk:"Check-in from 3:00 pm · Check-out by 11:00 am",
 d1:"Open the street door",d1s:"Via Carlo Alberto 31",d2:"Open your apartment door",d2s:"Scan the code next to the door",d2q:"You're at the door: tap to open",
 opening:"Opening…",done:"Opened ✓",fail:"Didn't work. Try again or call.",
 before:"Available from 12 Dec at 3:00 pm",prep:"Getting your door ready…",
 welT:"Welcome home",welM:"Enjoy your stay! We're here if you need anything.",
 pS:"Door won't open? Use the code",ph:"Type it on the keypad",pcb:"Your code will be available from 12 Dec",
-coS:"Check-out",coM:"By 11:00 am. When you leave, make sure your apartment door is closed.",wS:"Wi-Fi",cp:"Copy",cpd:"Copied",hS:"Need help?",hM:"Message or call us, we answer right away.",hb:"Call Cristina"}};
+coS:"Check-out",coM:"By 11:00 am. When you leave, make sure your apartment door is closed.",wS:"Wi-Fi",cp:"Copy",cpd:"Copied",hS:"Need help?",hM:"Message or call us, we answer right away.",c1:"Gate won't open? Call",hb:"Call Torino Suite"}};
 var ST={it:{t:"Inquadra il codice",m:"È il QR accanto alla porta di casa.",f:"Scatta una foto al codice",x:"Annulla",s:"Simula scansione (prototipo)",nocam:"Fotocamera non disponibile: scatta una foto al codice.",bad:"Codice non letto, riprova."},
 en:{t:"Scan the code",m:"It's the QR next to your apartment door.",f:"Take a photo of the code",x:"Cancel",s:"Simulate scan (prototype)",nocam:"Camera not available: take a photo of the code.",bad:"Code not read, try again."}};
 var lang="it";
@@ -158,7 +159,7 @@ function render(){
  $("bIT").className=lang=="it"?"on":"";$("bEN").className=lang=="en"?"on":"";
  $("hSm").textContent=t.sm;$("hello").textContent=t.hello;$("stay").textContent=t.stay.replace("{A}",$("apt").value);$("chip").textContent=t.chipOk;
  $("d1t").textContent=t.d1;$("d2t").textContent=t.d2;
- $("pS").textContent=t.pS;$("wS").textContent=t.wS;$("hS").textContent=t.hS;$("hM").textContent=t.hM;$("hb").textContent=t.hb;$("cp").textContent=t.cp;$("coS").textContent=t.coS;$("coM").textContent=t.coM;
+ $("pS").textContent=t.pS;$("wS").textContent=t.wS;$("hS").textContent=t.hS;$("hM").textContent=t.hM;$("hb").textContent=t.hb;$("c1").textContent=t.c1+" +39 331 504 5161";$("cp").textContent=t.cp;$("coS").textContent=t.coS;$("coM").textContent=t.coM;
  ["d1","d2"].forEach(function(k){
   var b=$(k),s=$(k+"s"),st=state[k],lock=(m=="before")||(k=="d2"&&m=="prep");
   b.className="door"+(st=="busy"?" busy":st=="done"?" done":st=="fail"?" fail":"");
