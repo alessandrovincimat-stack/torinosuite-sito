@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torino Suite - Pagina ospite (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8f2;--cream:#f7f2e9;--card:#fff;--ink:#2b2320;--mute:#7c6f66;--line:rgba(84,68,61,.16);--brown:#54443d;--brownd:#352b27;--brownm:#6b5b4e;--sand:#c8b58c;--on:#fff;--ok:#2f7d57;--err:#b42318;--serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1613;--cream:#251e1a;--card:#2a221e;--ink:#f2ece2;--mute:#b3a699;--line:rgba(200,181,140,.2);--brown:#c8b58c;--brownd:#352b27;--brownm:#6b5b4e;--sand:#c8b58c;--on:#2b2320;--ok:#4cc38a;--err:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",system-ui,Arial,sans-serif}
+.wrap{max-width:440px;margin:0 auto;padding:16px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top img{height:46px;width:auto;display:block}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{border:0;background:transparent;color:var(--mute);padding:6px 12px;font:600 13px system-ui;cursor:pointer}
+.lang button.on{background:var(--brown);color:var(--on)}
+.hero{background:linear-gradient(155deg,var(--brownd),#54443d);color:#f7f2e9;border-radius:22px;padding:24px 22px 22px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero .wm{position:absolute;right:-26px;top:-18px;width:150px;opacity:.13}
+.hero small{color:#c8b58c;letter-spacing:.16em;text-transform:uppercase;font-size:12px;position:relative}
+.hero h1{margin:6px 0 2px;font:600 36px/1.05 var(--serif);position:relative}
+.hero p{margin:0;opacity:.9;position:relative}
+.chip{display:inline-block;margin-top:14px;border:1px solid rgba(200,181,140,.5);color:#e9dec6;border-radius:999px;padding:5px 12px;font-size:13px;position:relative}
+</style>
+<div class="top">
+<img src="logo-brown.png" alt="Torino Suite" id="lg">
+<div class="lang"><button id="bIT" class="on">IT</button><button id="bEN">EN</button></div>
+</div>
+<div class="hero">
+<img class="wm" src="logo-sand.png" alt="">
+<small id="hSm"></small>
+<h1 id="hello"></h1>
+<p id="stay"></p>
+<span class="chip" id="chip"></span>
+</div>
+
+<style>
+.steps{position:relative;margin:0 0 20px}
+.steps:before{content:"";position:absolute;left:19px;top:30px;bottom:44px;width:2px;background:var(--line)}
+.step{position:relative;padding-left:54px;margin-bottom:14px}
+.step .num{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 20px var(--serif);color:var(--mute)}
+.step.act .num{border-color:var(--sand);color:var(--brown)}
+.step.ok .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.door{display:flex;align-items:center;gap:14px;width:100%;border-radius:18px;padding:16px;text-align:left;font-family:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:84px;cursor:pointer;transition:transform .1s}
+.door:active{transform:scale(.985)}
+.door svg{flex:none;width:46px;height:46px;padding:11px;border-radius:14px;background:var(--brown);color:var(--on)}
+.door .t{display:block;font:700 22px/1.15 var(--serif)}
+.door .s{display:block;margin-top:3px;font-size:14px;color:var(--mute)}
+.step.act .door{border-color:var(--sand);box-shadow:0 0 0 3px rgba(200,181,140,.3)}
+.door[disabled]{opacity:.55;cursor:default}
+.door.busy svg{animation:pulse 1s infinite}
+.door.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.door.done .s{color:rgba(255,255,255,.92)}
+.door.done svg{background:rgba(255,255,255,.22);color:#fff}
+.door.fail{border-color:var(--err)}
+.door.fail .s{color:var(--err)}
+@keyframes pulse{50%{opacity:.4}}
+.welcome{display:none;margin:0 0 16px;padding:18px;border-radius:18px;background:var(--cream);border:1px solid var(--sand);text-align:center}
+.welcome b{font:600 26px var(--serif);display:block;color:var(--brown)}
+</style>
+<div class="steps">
+<div class="step act" id="s1"><div class="num">1</div>
+<button class="door" id="d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9l5 2v15M2 21h20"/><circle cx="11" cy="13" r=".8" fill="currentColor"/></svg><span><span class="t" id="d1t"></span><span class="s" id="d1s"></span></span></button></div>
+<div class="step" id="s2"><div class="num">2</div>
+<button class="door" id="d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v2M21 17v2a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 14h3v2"/></svg><span><span class="t" id="d2t"></span><span class="s" id="d2s"></span></span></button></div>
+</div>
+<div class="welcome" id="wel"><b id="welT"></b><span id="welM"></span></div>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 16px}
+summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--sand);font-size:24px;font-weight:400}
+details[open] summary:after{content:"\2212"}
+details .b{padding:0 0 16px}
+.pinv{font:700 32px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-align:center;margin:6px 0;color:var(--brown)}
+.hint{color:var(--mute);font-size:14px;text-align:center;margin:6px 0 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.row span{color:var(--mute)}
+.cp{border:1px solid var(--brown);background:transparent;color:var(--brown);border-radius:10px;padding:6px 12px;font:600 14px system-ui;cursor:pointer}
+.call{display:block;text-align:center;padding:13px;border-radius:14px;background:var(--brown);color:var(--on);font-weight:600;text-decoration:none;margin-top:8px}
+</style>
+<details id="dPin"><summary id="pS"></summary><div class="b"><div class="pinv" id="pc"></div><p class="hint" id="ph"></p></div></details>
+<details id="dWifi"><summary id="wS"></summary><div class="b">
+<div class="row"><span>Wi-Fi</span><b>TorinoSuite</b></div>
+<div class="row"><span>Password</span><b id="wp">benvenuto2026</b><button class="cp" id="cp"></button></div></div></details>
+<details><summary id="coS"></summary><div class="b"><p class="hint" style="text-align:left;margin:0" id="coM"></p></div></details>
+<details><summary id="hS"></summary><div class="b"><p class="hint" style="text-align:left;margin:0 0 4px" id="hM"></p>
+<a class="call" href="tel:+390000000000" id="hb"></a><p class="hint">+39 000 000 0000</p></div></details>
+
+<style>
+.scan{display:none;position:fixed;inset:0;background:#241c18;color:#f7f2e9;z-index:9;flex-direction:column;padding:18px;gap:12px}
+.scan h2{margin:0;font:600 30px var(--serif)}
+.scan p{margin:0;opacity:.85}
+.vw{flex:1;min-height:0;position:relative;border-radius:20px;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+.vw video{width:100%;height:100%;object-fit:cover}
+.vw .fr{position:absolute;width:62%;aspect-ratio:1;border:3px solid #c8b58c;border-radius:20px;box-shadow:0 0 0 999px rgba(0,0,0,.5)}
+.scan button,.scan label{display:block;text-align:center;border-radius:14px;padding:14px;font:600 16px system-ui;border:1px solid rgba(247,242,233,.6);background:transparent;color:#f7f2e9;cursor:pointer}
+.scan .sim{border-color:#c8b58c;color:#c8b58c}
+.demo{margin-top:26px;padding:12px 14px;border:1px dashed var(--sand);border-radius:14px;font-size:13px;color:var(--mute)}
+.demo b{color:var(--brown)}
+.demo select{width:100%;margin:8px 0;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+</style>
+<div class="scan" id="scan">
+<h2 id="sT"></h2><p id="sM"></p>
+<div class="vw"><video id="vid" playsinline muted></video><div class="fr"></div></div>
+<canvas id="cv" style="display:none"></canvas>
+<label><span id="sFt"></span><input type="file" accept="image/*" capture="environment" id="fi" style="display:none"></label>
+<button class="sim" id="sS"></button>
+<button id="sX"></button>
+</div>
+<div class="demo"><b>PROTOTIPO - solo per provarlo</b><br>Nulla si apre davvero; nome ospite, Wi-Fi, codice e numeri sono inventati. Logo, colori e carattere sono quelli del sito Torino Suite. Nel prototipo la fotocamera può essere bloccata: usa "Simula scansione".
+<select id="apt"><option>Vittorio</option><option selected>Carlo Felice</option><option>San Carlo</option><option>Carignano</option><option>Carlo Alberto</option></select>
+<select id="mode">
+<option value="ok">Soggiorno in corso, tutto pronto</option>
+<option value="before">Prima dell'arrivo</option>
+<option value="prep">Porta in preparazione</option>
+</select>
+<label><input type="checkbox" id="err"> Simula errore di apertura</label><br>
+<label><input type="checkbox" id="qr"> Simula arrivo dal QR del pianerottolo (fotocamera normale: nessuna scansione nella pagina)</label></div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+var L={it:{sm:"Benvenuta",hello:"Ciao Maria",stay:"Appartamento {A} · 12-15 dicembre",chipOk:"Check-in dalle 15:00 · Check-out entro le 11:00",
+d1:"Apri il portone",d1s:"Via Carlo Alberto 31",d2:"Apri la porta di casa",d2s:"Inquadra il codice accanto alla porta",d2q:"Sei davanti alla porta: tocca per aprire",
+opening:"Sto aprendo…",done:"Aperto ✓",fail:"Non riuscito. Riprova o chiama.",
+before:"Disponibile dal 12/12 alle 15:00",prep:"Sto preparando la tua porta…",
+welT:"Benvenuta a casa",welM:"Buon soggiorno! Per qualsiasi cosa siamo qui.",
+pS:"La porta non si apre? Usa il codice",ph:"Digitalo sul tastierino",pcb:"Il codice sarà disponibile dal 12/12",
+coS:"Check-out",coM:"Entro le 11:00. Uscendo, chiudi bene la porta di casa.",wS:"Wi-Fi",cp:"Copia",cpd:"Copiato",hS:"Serve aiuto?",hM:"Scrivici o chiamaci, rispondiamo subito.",hb:"Chiama Cristina"},
+en:{sm:"Welcome",hello:"Hello Maria",stay:"{A} apartment · 12-15 December",chipOk:"Check-in from 3:00 pm · Check-out by 11:00 am",
+d1:"Open the street door",d1s:"Via Carlo Alberto 31",d2:"Open your apartment door",d2s:"Scan the code next to the door",d2q:"You're at the door: tap to open",
+opening:"Opening…",done:"Opened ✓",fail:"Didn't work. Try again or call.",
+before:"Available from 12 Dec at 3:00 pm",prep:"Getting your door ready…",
+welT:"Welcome home",welM:"Enjoy your stay! We're here if you need anything.",
+pS:"Door won't open? Use the code",ph:"Type it on the keypad",pcb:"Your code will be available from 12 Dec",
+coS:"Check-out",coM:"By 11:00 am. When you leave, make sure your apartment door is closed.",wS:"Wi-Fi",cp:"Copy",cpd:"Copied",hS:"Need help?",hM:"Message or call us, we answer right away.",hb:"Call Cristina"}};
+var ST={it:{t:"Inquadra il codice",m:"È il QR accanto alla porta di casa.",f:"Scatta una foto al codice",x:"Annulla",s:"Simula scansione (prototipo)",nocam:"Fotocamera non disponibile: scatta una foto al codice.",bad:"Codice non letto, riprova."},
+en:{t:"Scan the code",m:"It's the QR next to your apartment door.",f:"Take a photo of the code",x:"Cancel",s:"Simulate scan (prototype)",nocam:"Camera not available: take a photo of the code.",bad:"Code not read, try again."}};
+var lang="it";
+try{if(/^en/i.test(navigator.language))lang="en"}catch(e){}
+var $=function(i){return document.getElementById(i)};
+var state={d1:"idle",d2:"idle"},done1=false,done2=false;
+var viaQR=false;try{viaQR=(location.hash=="#porta")}catch(e){}
+function render(){
+ var t=L[lang],m=$("mode").value,ok=(m=="ok");
+ document.documentElement.lang=lang;
+ $("bIT").className=lang=="it"?"on":"";$("bEN").className=lang=="en"?"on":"";
+ $("hSm").textContent=t.sm;$("hello").textContent=t.hello;$("stay").textContent=t.stay.replace("{A}",$("apt").value);$("chip").textContent=t.chipOk;
+ $("d1t").textContent=t.d1;$("d2t").textContent=t.d2;
+ $("pS").textContent=t.pS;$("wS").textContent=t.wS;$("hS").textContent=t.hS;$("hM").textContent=t.hM;$("hb").textContent=t.hb;$("cp").textContent=t.cp;$("coS").textContent=t.coS;$("coM").textContent=t.coM;
+ ["d1","d2"].forEach(function(k){
+  var b=$(k),s=$(k+"s"),st=state[k],lock=(m=="before")||(k=="d2"&&m=="prep");
+  b.className="door"+(st=="busy"?" busy":st=="done"?" done":st=="fail"?" fail":"");
+  b.disabled=lock||st=="busy";
+  s.textContent=lock?(m=="before"?t.before:t.prep):st=="busy"?t.opening:st=="done"?t.done:st=="fail"?t.fail:(k=="d2"&&viaQR?t.d2q:t[k+"s"]);
+ });
+ $("s1").className="step"+(done1?" ok":ok?" act":"");
+ $("s2").className="step"+(done2?" ok":(done1&&ok)?" act":"");
+ $("wel").style.display=done2?"block":"none";$("welT").textContent=t.welT;$("welM").textContent=t.welM;
+ $("pc").textContent=ok?"4 8 2 7 1 9":"· · · · · ·";
+ $("ph").textContent=ok?t.ph:(m=="before"?t.pcb:t.prep);
+}
+function press(k){
+ if(state[k]=="busy")return;
+ state[k]="busy";render();
+ setTimeout(function(){
+  var good=!$("err").checked;
+  state[k]=good?"done":"fail";
+  if(good){if(k=="d1")done1=true;else done2=true}
+  render();
+  if(!good)setTimeout(function(){state[k]="idle";render()},4000);
+ },1400);
+}
+var scanStream=null,scanRaf=0;
+function closeScan(){$("scan").style.display="none";cancelAnimationFrame(scanRaf);if(scanStream){scanStream.getTracks().forEach(function(x){x.stop()});scanStream=null}}
+function found(){closeScan();press("d2")}
+function loop(){var v=$("vid");if(!scanStream)return;
+ if(v.videoWidth&&window.jsQR){var c=$("cv");c.width=v.videoWidth;c.height=v.videoHeight;var x=c.getContext("2d");x.drawImage(v,0,0);var d=x.getImageData(0,0,c.width,c.height);var r=jsQR(d.data,d.width,d.height);if(r&&r.data){found();return}}
+ scanRaf=requestAnimationFrame(loop)}
+function openScan(){var S=ST[lang];
+ $("sT").textContent=S.t;$("sM").textContent=S.m;$("sFt").textContent=S.f;$("sX").textContent=S.x;$("sS").textContent=S.s;
+ $("scan").style.display="flex";
+ try{navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(st){scanStream=st;var v=$("vid");v.srcObject=st;v.play();loop()}).catch(function(){$("sM").textContent=S.nocam})}catch(e){$("sM").textContent=S.nocam}}
+$("fi").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var img=new Image();
+ img.onload=function(){var c=$("cv");c.width=img.width;c.height=img.height;var x=c.getContext("2d");x.drawImage(img,0,0);
+  var r=window.jsQR&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+  if(r&&r.data)found();else $("sM").textContent=ST[lang].bad};
+ img.src=URL.createObjectURL(f);this.value=""};
+$("sS").onclick=found;$("sX").onclick=closeScan;
+$("d1").onclick=function(){press("d1")};
+$("d2").onclick=function(){if(viaQR)press("d2");else openScan()};
+$("qr").onchange=function(){viaQR=this.checked;render()};
+try{$("qr").checked=viaQR;window.addEventListener("hashchange",function(){viaQR=(location.hash=="#porta");$("qr").checked=viaQR;render()})}catch(e){}
+$("cp").onclick=function(){try{navigator.clipboard.writeText($("wp").textContent).then(function(){$("cp").textContent=L[lang].cpd})}catch(e){}};
+$("bIT").onclick=function(){lang="it";render()};
+$("bEN").onclick=function(){lang="en";render()};
+$("apt").onchange=render;
+$("mode").onchange=function(){state={d1:"idle",d2:"idle"};done1=false;done2=false;render()};
+(function(){try{if(window.matchMedia("(prefers-color-scheme:dark)").matches)$("lg").src="logo-sand.png"}catch(e){}})();
+render();
+</script>
+</body>
+</html>
