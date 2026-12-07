@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-06",
- "dati_del": "2026-12-06",
+ "aggiornato": "2026-12-07",
+ "dati_del": "2026-12-07",
  "giorni": 90,
  "soggiorno_min_max": 3,
  "alloggi": {
@@ -8,31 +8,31 @@
    "da": 134,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-08",
-   "notti_libere": 75
+   "notti_libere": 76
   },
   "vittorio": {
    "da": 121,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-17",
-   "notti_libere": 78
+   "notti_libere": 79
   },
   "carlo-alberto": {
    "da": 96,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-08",
-   "notti_libere": 61
+   "notti_libere": 62
   },
   "carignano": {
    "da": 140,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-08",
-   "notti_libere": 77
+   "notti_libere": 76
   },
   "carlo-felice": {
    "da": 105,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-08",
-   "notti_libere": 72
+   "notti_libere": 73
   },
   "borgone": {
    "da": 70,
