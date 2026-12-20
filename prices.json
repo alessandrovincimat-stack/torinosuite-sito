@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-19",
- "dati_del": "2026-12-19",
+ "aggiornato": "2026-12-20",
+ "dati_del": "2026-12-20",
  "giorni": 90,
  "soggiorno_min_max": 3,
  "alloggi": {
@@ -20,13 +20,13 @@
    "da": 108,
    "sconto": 36,
    "notte_piu_bassa": "2026-12-21",
-   "notti_libere": 64
+   "notti_libere": 65
   },
   "carignano": {
    "da": 160,
    "sconto": 36,
    "notte_piu_bassa": "2027-02-01",
-   "notti_libere": 80
+   "notti_libere": 81
   },
   "carlo-felice": {
    "da": 108,
