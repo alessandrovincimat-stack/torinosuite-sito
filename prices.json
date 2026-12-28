@@ -1,6 +1,6 @@
 {
  "aggiornato": "2026-12-28",
- "dati_del": "2026-12-27",
+ "dati_del": "2026-12-28",
  "giorni": 90,
  "soggiorno_min_max": 3,
  "alloggi": {
@@ -19,11 +19,11 @@
   "carlo-alberto": {
    "da": 108,
    "sconto": 36,
-   "notte_piu_bassa": "2027-01-11",
+   "notte_piu_bassa": "2027-01-07",
    "notti_libere": 67
   },
   "carignano": {
-   "da": 156,
+   "da": 153,
    "sconto": 36,
    "notte_piu_bassa": "2027-01-07",
    "notti_libere": 83
